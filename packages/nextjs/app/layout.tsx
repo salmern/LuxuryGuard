@@ -5,8 +5,8 @@ import "~~/styles/globals.css";
 import { getMetadata } from "~~/utils/scaffold-eth/getMetadata";
 
 export const metadata = getMetadata({
-  title: "Scaffold-ETH 2 App",
-  description: "Built with 🏗 Scaffold-ETH 2",
+  title: "LuxuryGuard - AI-Powered Luxury Authentication",
+  description: "Authenticate luxury goods with AI and create immutable blockchain certificates",
 });
 
 const ScaffoldEthApp = ({ children }: { children: React.ReactNode }) => {

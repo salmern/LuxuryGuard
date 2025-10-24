@@ -1,80 +1,187 @@
-# 🏗 Scaffold-ETH 2
+# LuxuryGuard - AI-Powered Luxury Authentication Protocol
 
-<h4 align="center">
-  <a href="https://docs.scaffoldeth.io">Documentation</a> |
-  <a href="https://scaffoldeth.io">Website</a>
-</h4>
+> **Tagline**: "Authenticate luxury in 30 seconds, verify forever on-chain"
 
-🧪 An open-source, up-to-date toolkit for building decentralized applications (dapps) on the Ethereum blockchain. It's designed to make it easier for developers to create and deploy smart contracts and build user interfaces that interact with those contracts.
+## 🚀 Live Demo
 
-⚙️ Built using NextJS, RainbowKit, Hardhat, Wagmi, Viem, and Typescript.
+- **Frontend**: [Deploy to Vercel or your preferred platform]
+- **Network**: Base Sepolia Testnet
+- **Block Explorer**: [View contracts on Basescan](https://sepolia.basescan.org/)
 
-- ✅ **Contract Hot Reload**: Your frontend auto-adapts to your smart contract as you edit it.
-- 🪝 **[Custom hooks](https://docs.scaffoldeth.io/hooks/)**: Collection of React hooks wrapper around [wagmi](https://wagmi.sh/) to simplify interactions with smart contracts with typescript autocompletion.
-- 🧱 [**Components**](https://docs.scaffoldeth.io/components/): Collection of common web3 components to quickly build your frontend.
-- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet.
-- 🔐 **Integration with Wallet Providers**: Connect to different wallet providers and interact with the Ethereum network.
+## 📋 Problem Statement
 
-![Debug Contracts tab](https://github.com/scaffold-eth/scaffold-eth-2/assets/55535804/b237af0c-5027-4849-a5c1-2e31495cccb1)
+The luxury goods resale market faces a **$50 billion counterfeit crisis**:
+- 30-40% of luxury items sold online are fake
+- Traditional authentication takes 3-7 days and costs $50-100
+- Paper certificates can be forged or lost
+- Buyers have no way to verify authenticity after purchase
 
-## Requirements
+## 💡 Solution
 
-Before you begin, you need to install the following tools:
+LuxuryGuard creates **unforgeable blockchain certificates** for luxury goods through:
 
-- [Node (>= v20.18.3)](https://nodejs.org/en/download/)
-- Yarn ([v1](https://classic.yarnpkg.com/en/docs/install/) or [v2+](https://yarnpkg.com/getting-started/install))
-- [Git](https://git-scm.com/downloads)
+1. **Instant Authentication**: Upload photos → AI analysis → Certificate in 30 seconds
+2. **Blockchain Certificates**: Immutable NFTs on Base network prevent forgery
+3. **NFC Integration**: Physical tags link items to digital certificates
+4. **Universal Verification**: Anyone can verify authenticity with certificate ID or NFC scan
 
-## Quickstart
+## 🛠 How It Works
 
-To get started with Scaffold-ETH 2, follow the steps below:
+### For Sellers (Authentication):
+1. Upload 3-5 photos of luxury item
+2. AI analyzes authentication markers (logos, stitching, materials)
+3. If authentic (≥80% confidence), NFT certificate is minted
+4. Receive certificate ID and NFC chip ID for physical tag
 
-1. Install dependencies if it was skipped in CLI:
+### For Buyers (Verification):
+1. Search certificate by ID or scan QR code
+2. View authentication details and confidence score
+3. Scan NFC tag to verify physical item matches certificate
+4. File disputes if item doesn't match certificate
 
-```
-cd my-dapp-example
+## 🔧 Technical Architecture
+
+### Smart Contracts (Solidity)
+- **LuxuryGuardCertificate.sol**: ERC-721 NFT certificates with NFC binding
+- **LuxuryGuardDispute.sol**: Automated dispute resolution system
+
+### Frontend (Next.js + TypeScript)
+- **Authentication Flow**: Photo upload, AI simulation, certificate minting
+- **Verification Flow**: Certificate lookup, NFC verification, dispute filing
+- **Responsive Design**: Mobile-first for smartphone photography
+
+### Blockchain Integration
+- **Network**: Base Sepolia (testnet) / Base (mainnet)
+- **Wallet**: MetaMask, WalletConnect, Coinbase Wallet
+- **Gas Optimization**: Efficient contract design for low-cost minting
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js 18+
+- Yarn package manager
+- MetaMask or compatible wallet
+
+### Installation
+
+```bash
+# Clone the repository
+git clone [your-repo-url]
+cd luxuryguard
+
+# Install dependencies
 yarn install
+
+# Start local development
+yarn chain          # Terminal 1: Start local blockchain
+yarn deploy         # Terminal 2: Deploy contracts
+yarn start          # Terminal 3: Start frontend
 ```
 
-2. Run a local network in the first terminal:
+### Deploy to Base Sepolia
+
+1. **Get testnet ETH**: Visit [Base Sepolia Faucet](https://www.coinbase.com/faucets/base-sepolia-faucet)
+2. **Generate account**: `yarn account:generate`
+3. **Deploy contracts**: `yarn deploy --network baseSepolia`
+4. **Start frontend**: `yarn start`
+
+See [DEPLOYMENT_INSTRUCTIONS.md](./DEPLOYMENT_INSTRUCTIONS.md) for detailed steps.
+
+## 🧪 Testing
+
+```bash
+# Run smart contract tests
+yarn test
+
+# Check test coverage
+yarn coverage
+
+# Lint code
+yarn lint
+```
+
+## 📱 Features
+
+### ✅ Implemented
+- Smart contract system with NFT certificates
+- Frontend for authentication and verification
+- NFC simulation for demo purposes
+- Network switching and wallet integration
+- Dispute system framework
+
+### 🔄 In Progress
+- AI integration (currently simplified for free operation)
+- Real NFC tag integration
+- Enhanced UI/UX improvements
+
+### 🔮 Roadmap
+- **AI Enhancement**: GPT-4 Vision integration for real authentication
+- **NFC Tags**: Physical tag ordering and integration
+- **Mobile App**: Native iOS/Android apps
+- **Brand Partnerships**: Direct integration with luxury manufacturers
+- **Marketplace Integration**: Plugin for existing resale platforms
+
+## 🏗 Project Structure
 
 ```
-yarn chain
+luxuryguard/
+├── packages/
+│   ├── hardhat/                 # Smart contracts
+│   │   ├── contracts/
+│   │   │   ├── LuxuryGuard.sol
+│   │   ├── test/
+│   │   └── deploy/
+│   └── nextjs/                  # Frontend
+│       ├── app/
+│       │   ├── page.tsx         # Home page
+│       │   ├── authenticate/    # Seller flow
+│       │   └── verify/          # Buyer flow
+│       └── components/
+├── DEPLOYMENT_INSTRUCTIONS.md
+└── README.md
 ```
 
-This command starts a local Ethereum network using Hardhat. The network runs on your local machine and can be used for testing and development. You can customize the network configuration in `packages/hardhat/hardhat.config.ts`.
+## 🔒 Security Features
 
-3. On a second terminal, deploy the test contract:
+- **Immutable Certificates**: Blockchain prevents tampering
+- **NFC Binding**: Physical tags prevent certificate duplication
+- **Dispute Resolution**: On-chain system for handling fraud
+- **Access Control**: Only authorized addresses can mint certificates
+- **Input Validation**: Comprehensive checks prevent invalid data
 
-```
-yarn deploy
-```
+## 🌐 Innovation Highlights
 
-This command deploys a test smart contract to the local network. The contract is located in `packages/hardhat/contracts` and can be modified to suit your needs. The `yarn deploy` command uses the deploy script located in `packages/hardhat/deploy` to deploy the contract to the network. You can also customize the deploy script.
+1. **First-of-Kind**: Combines AI, blockchain, and NFC for luxury authentication
+2. **Instant Verification**: 30 seconds vs. days for traditional methods
+3. **Cost Effective**: Free authentication vs. $50-100 traditional fees
+4. **Unforgeable**: Blockchain + NFC prevents all forms of certificate fraud
+5. **Universal Access**: Works on any smartphone with NFC capability
 
-4. On a third terminal, start your NextJS app:
+## 📊 Market Impact
 
-```
-yarn start
-```
+- **Target Market**: $300B+ luxury resale market
+- **Problem Size**: $50B annual losses to counterfeits
+- **User Savings**: $50-100 per authentication + time savings
+- **Network Effects**: More authentications = better AI accuracy
 
-Visit your app on: `http://localhost:3000`. You can interact with your smart contract using the `Debug Contracts` page. You can tweak the app config in `packages/nextjs/scaffold.config.ts`.
+## 🤝 Contributing
 
-Run smart contract test with `yarn hardhat:test`
+1. Fork the repository
+2. Create feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit changes (`git commit -m 'Add amazing feature'`)
+4. Push to branch (`git push origin feature/amazing-feature`)
+5. Open Pull Request
 
-- Edit your smart contracts in `packages/hardhat/contracts`
-- Edit your frontend homepage at `packages/nextjs/app/page.tsx`. For guidance on [routing](https://nextjs.org/docs/app/building-your-application/routing/defining-routes) and configuring [pages/layouts](https://nextjs.org/docs/app/building-your-application/routing/pages-and-layouts) checkout the Next.js documentation.
-- Edit your deployment scripts in `packages/hardhat/deploy`
+## 📄 License
 
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## Documentation
+## 🙏 Acknowledgments
 
-Visit our [docs](https://docs.scaffoldeth.io) to learn how to start building with Scaffold-ETH 2.
+- Built with [Scaffold-ETH 2](https://scaffoldeth.io/)
+- Deployed on [Base](https://base.org/) blockchain
+- UI components from [Tailwind CSS](https://tailwindcss.com/) and [DaisyUI](https://daisyui.com/)
 
-To know more about its features, check out our [website](https://scaffoldeth.io).
+---
 
-## Contributing to Scaffold-ETH 2
-
-We welcome contributions to Scaffold-ETH 2!
-
-Please see [CONTRIBUTING.MD](https://github.com/scaffold-eth/scaffold-eth-2/blob/main/CONTRIBUTING.md) for more information and guidelines for contributing to Scaffold-ETH 2.
+**Ready to eliminate counterfeits? Start authenticating luxury goods on the blockchain! 🚀**
